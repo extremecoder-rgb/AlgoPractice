@@ -3,7 +3,7 @@
 using namespace std;
 
 #define V 6
-
+//find the vertex with the smallest key val which is not included in mst yet
 int extractMin(int key[], bool mstSet[])
 {
     int min = INT_MAX;
