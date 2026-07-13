@@ -1,62 +1,54 @@
 #include<iostream>
-#define N 4
+#define max 4
 using namespace std;
 
-void printBoard(int board[N][N]){
-    for(int i=0;i<N;i++){
-        for(int j=0;j<N;j++){
-            if(board[i][j]) cout << "Q ";
+void printBoard(int graph[max][max]){
+    for(int i=0;i<max;i++){
+        for(int j=0;j<max;j++){
+            if(graph[i][j]) cout << "Q ";
             else cout << ". ";
         }
         cout << "\n";
     }
 }
 
-bool isSafe(int board[N][N], int row, int col){
-    int i,j;
-    //left side
-    for(int i=0;i<col;i++){
-        if(board[row][i]) return false;
+bool isSafe(int graph[max][max], int row, int col){
+    for(int i=0; i<col; i++){
+        if(graph[row][i]) return false;
     }
-    //left upper-diagonal
+
     for(int i=row, j=col; i>=0 && j>=0; i--, j--){
-        if(board[i][j]) return false;
+        if(graph[i][j]) return false;
     }
-    //left lower-diagonal
-    for(int i=row, j=col; i<N && j>=0; j--, i++){
-        if(board[i][j]) return false;
+
+    for(int i=row, j=col; i<max && j>=0; i++, j--){
+        if(graph[i][j]) return false;
     }
     return true;
 }
 
-bool solveNQ(int board[N][N], int col){
-    if(col >= N) return true;
-    for(int i=0;i<N;i++){
-        if(isSafe(board,i,col)){
-            board[i][col] = 1;
-            if(solveNQ(board, col+1)) return true;
-            board[i][col] = 0;
+bool solveNQ(int graph[max][max], int col){
+    if(col >= max) {
+        printBoard(graph);
+        cout << "\n";
+        return false;
+    }
+    for(int i=0;i<max;i++){
+        if(isSafe(graph, i, col)){
+            graph[i][col] = 1;
+            if(solveNQ(graph, col+1)) return true;
+            graph[i][col] = 0;
         }
     }
     return false;
 }
 
-int main()
-{
-    int board[N][N] = {0};
+int main() {
+    int board[max][max] = {0};
 
-    cout << "Solving " << N << "-Queens Problem...\n\n";
+    cout << "All Solutions for " << max << "-Queens Problem:\n\n";
 
-    if (solveNQ(board, 0))
-    {
-        cout << "Solution Found:\n\n";
-        printBoard(board);
-        cout << endl;
-    }
-    else
-    {
-        cout << "No Solution Exists!\n";
-    }
+    solveNQ(board, 0);
 
     return 0;
 }
