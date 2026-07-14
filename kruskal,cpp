@@ -4,12 +4,12 @@
 
 using namespace std;
 
-// Structure to represent an edge
+
 struct Edge {
     int src, dest, weight;
 };
 
-// Compare edges by weight
+
 bool compare(Edge a, Edge b) {
     return a.weight < b.weight;
 }
