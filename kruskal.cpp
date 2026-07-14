@@ -14,14 +14,14 @@ bool compare(Edge a, Edge b) {
     return a.weight < b.weight;
 }
 
-// Find function
+
 int findParent(int parent[], int i) {
     if (parent[i] == i)
         return i;
     return parent[i] = findParent(parent, parent[i]);
 }
 
-// Union function
+
 void unionSets(int parent[], int u, int v) {
     int pu = findParent(parent, u);
     int pv = findParent(parent, v);
