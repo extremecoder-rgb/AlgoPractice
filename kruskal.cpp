@@ -1,26 +1,30 @@
 #include <iostream>
-#include <vector>
-#include <algorithm>
-
 using namespace std;
 
+#define MAX 100
 
 struct Edge {
     int src, dest, weight;
 };
 
-
-bool compare(Edge a, Edge b) {
-    return a.weight < b.weight;
+void bubbleSort(Edge edges[], int E) {
+    for (int i = 0; i < E - 1; i++) {
+        for (int j = 0; j < E - i - 1; j++) {
+            if (edges[j].weight > edges[j + 1].weight) {
+                Edge temp = edges[j];
+                edges[j] = edges[j + 1];
+                edges[j + 1] = temp;
+            }
+        }
+    }
 }
-
 
 int findParent(int parent[], int i) {
-    if (parent[i] == i)
-        return i;
-    return parent[i] = findParent(parent, parent[i]);
+    while (parent[i] != i) {
+        i = parent[i];
+    }
+    return i;
 }
-
 
 void unionSets(int parent[], int u, int v) {
     int pu = findParent(parent, u);
@@ -30,6 +34,7 @@ void unionSets(int parent[], int u, int v) {
 
 int main() {
     int V, E;
+    Edge edges[MAX];
 
     cout << "Enter number of vertices: ";
     cin >> V;
@@ -37,25 +42,23 @@ int main() {
     cout << "Enter number of edges: ";
     cin >> E;
 
-    vector<Edge> edges(E);
-
-    cout << "\nEnter each edge (Source Destination Weight):\n";
+    cout << "Enter each edge (Source Destination Weight):\n";
     for (int i = 0; i < E; i++) {
         cin >> edges[i].src >> edges[i].dest >> edges[i].weight;
     }
 
     // Sort edges by weight
-    sort(edges.begin(), edges.end(), compare);
+    bubbleSort(edges, E);
 
-    int parent[V];
+    int parent[MAX];
 
-    // Initialize parent array
-    for (int i = 0; i < V; i++)
+    for (int i = 0; i < V; i++) {
         parent[i] = i;
+    }
 
     int totalCost = 0;
 
-    cout << "\nEdges in the Minimum Spanning Tree:\n";
+    cout << "\nEdges in MST:\n";
 
     for (int i = 0; i < E; i++) {
         int u = edges[i].src;
@@ -67,11 +70,11 @@ int main() {
         if (pu != pv) {
             cout << u << " - " << v << " : " << edges[i].weight << endl;
             totalCost += edges[i].weight;
-            unionSets(parent, pu, pv);
+            unionSets(parent, u, v);
         }
     }
 
-    cout << "\nTotal Cost of MST = " << totalCost << endl;
+    cout << "\nTotal Cost = " << totalCost << endl;
 
     return 0;
 }
